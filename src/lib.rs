@@ -285,6 +285,113 @@ pub fn calculate_solar_time_bbox(bbox: &BoundingBox, utc_time: DateTime<Utc>) ->
     calculate_solar_time(&center, utc_time)
 }
 
+// ============================================================================
+// Mobile FFI (Foreign Function Interface) for iOS and Android via uniffi
+// ============================================================================
+
+/// Mobile-friendly solar time result that can be easily used in Swift and Kotlin
+#[derive(Debug, Clone)]
+pub struct MobileSolarTime {
+    /// Formatted time string (ISO 8601)
+    pub time_string: String,
+    /// Offset from UTC in seconds
+    pub offset_seconds: f64,
+    /// Offset from UTC in minutes
+    pub offset_minutes: f64,
+    /// Offset from UTC in hours
+    pub offset_hours: f64,
+    /// Formatted offset string (+/-HH:MM:SS.SSS)
+    pub offset_formatted: String,
+    /// Unix timestamp of the solar time
+    pub unix_timestamp: i64,
+}
+
+/// Error type for mobile interface
+#[derive(Debug, thiserror::Error)]
+pub enum LokaltidError {
+    #[error("Invalid coordinate: latitude must be -90 to +90, longitude must be -180 to +180")]
+    InvalidCoordinate,
+}
+
+/// Calculate solar time for a given location and Unix timestamp
+///
+/// This function is designed to be called from mobile apps (iOS/Android).
+/// The app should get GPS coordinates from the OS and pass them here.
+///
+/// # Arguments
+/// * `latitude` - Latitude in decimal degrees (-90 to +90)
+/// * `longitude` - Longitude in decimal degrees (-180 to +180)
+/// * `unix_timestamp` - Unix timestamp in seconds (use current time from OS)
+///
+/// # Returns
+/// * `MobileSolarTime` with all relevant information
+///
+/// # Example (from Swift)
+/// ```swift
+/// let location = locationManager.location
+/// let timestamp = Int64(Date().timeIntervalSince1970)
+/// let solarTime = calculateSolarTimeForLocation(
+///     latitude: location.coordinate.latitude,
+///     longitude: location.coordinate.longitude,
+///     unixTimestamp: timestamp
+/// )
+/// print("Solar time: \(solarTime.timeString)")
+/// ```
+///
+/// # Example (from Kotlin)
+/// ```kotlin
+/// val location = fusedLocationClient.lastLocation.await()
+/// val timestamp = System.currentTimeMillis() / 1000
+/// val solarTime = calculateSolarTimeForLocation(
+///     latitude = location.latitude,
+///     longitude = location.longitude,
+///     unixTimestamp = timestamp
+/// )
+/// println("Solar time: ${solarTime.timeString}")
+/// ```
+pub fn calculate_solar_time_for_location(
+    latitude: f64,
+    longitude: f64,
+    unix_timestamp: i64,
+) -> Result<MobileSolarTime, LokaltidError> {
+    // Validate coordinates
+    if !(-90.0..=90.0).contains(&latitude) || !(-180.0..=180.0).contains(&longitude) {
+        return Err(LokaltidError::InvalidCoordinate);
+    }
+
+    let coord = Coordinate::new(latitude, longitude);
+    let utc_time = DateTime::from_timestamp(unix_timestamp, 0)
+        .ok_or(LokaltidError::InvalidCoordinate)?;
+
+    let solar_time = calculate_solar_time(&coord, utc_time);
+
+    Ok(MobileSolarTime {
+        time_string: solar_time.time.to_rfc3339(),
+        offset_seconds: solar_time.offset_seconds,
+        offset_minutes: solar_time.offset_minutes(),
+        offset_hours: solar_time.offset_hours(),
+        offset_formatted: solar_time.offset_string(),
+        unix_timestamp: solar_time.time.timestamp(),
+    })
+}
+
+/// Calculate solar time for a given location using current time
+///
+/// This is a convenience function that uses the current system time.
+///
+/// # Arguments
+/// * `latitude` - Latitude in decimal degrees (-90 to +90)
+/// * `longitude` - Longitude in decimal degrees (-180 to +180)
+pub fn calculate_solar_time_now(
+    latitude: f64,
+    longitude: f64,
+) -> Result<MobileSolarTime, LokaltidError> {
+    calculate_solar_time_for_location(latitude, longitude, Utc::now().timestamp())
+}
+
+// Generate the UniFFI scaffolding code
+uniffi::include_scaffolding!("lokaltid");
+
 #[cfg(test)]
 mod tests {
     use super::*;

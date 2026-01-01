@@ -8,6 +8,7 @@ description = "A library for calculating solar time based on geographic coordina
 [lib]
 name = "lokaltid"
 path = "src/lib.rs"
+crate-type = ["lib", "cdylib", "staticlib"]
 
 [[bin]]
 name = "lokaltid"
@@ -17,5 +18,10 @@ path = "src/bin/lokaltid.rs"
 chrono = { version = "0.4", features = ["serde"] }
 clap = { version = "4.5", features = ["derive"] }
 serde = { version = "1.0", features = ["derive"] }
+uniffi = "0.28"
+thiserror = "1.0"
+
+[build-dependencies]
+uniffi = { version = "0.28", features = ["build"] }
 
 [dev-dependencies]

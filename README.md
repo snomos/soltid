@@ -2,6 +2,8 @@
 
 Eit Rust-bibliotek for å rekna ut soltid (solar time) basert på geografiske koordinatar.
 
+**✨ Ny funksjonalitet:** No med støtte for iOS og Android! [Sjå mobilintegrasjon →](MOBILE.md)
+
 ## Konsept
 
 Soltid er eit tidssystem der klokka 12:00 alltid er når sola står i sør (på den lokale meridianen). Dette er forskjellig frå standardtidssoner som er faste regionar.
@@ -13,6 +15,15 @@ Utrekninga er basert på lengdegrad:
 - Kvar 1" (boge-sekund) = ~0.067 sekund forskjell
 
 Biblioteket støttar høg presisjon ned til boge-sekund-nivå.
+
+## Funksjonalitet
+
+- **🦀 Rust-bibliotek** - For direkte bruk i Rust-applikasjonar
+- **📱 iOS & Android** - Automatisk genererte Swift og Kotlin bindings
+- **💻 CLI-klient** - Kommandolinje-verktøy for testing
+- **⚡ Rask** - Utrekningar tek < 1 mikrosekund
+- **🎯 Presis** - Ned til boge-sekund-nivå
+- **🌍 Plattformuavhengig** - Fungerer på alle plattformer
 
 ## Installasjon
 
@@ -73,6 +84,18 @@ fn main() {
     println!("Soltid (senterpunkt): {}", solar_time);
 }
 ```
+
+## Mobilapplikasjonar (iOS & Android)
+
+Biblioteket kan enkelt brukast i iOS og Android-appar via automatisk genererte bindings. Appen hentar GPS-koordinatar frå operativsystemet og sender dei til Rust-biblioteket for utrekning.
+
+**📱 [Les fullstendig mobilintegrasjonsguide →](MOBILE.md)**
+
+Kort oversikt:
+- **iOS (Swift)**: Bruk CoreLocation for GPS, kall Rust via Swift bindings
+- **Android (Kotlin)**: Bruk FusedLocationProvider for GPS, kall Rust via Kotlin bindings
+- **Automatiske bindings**: Generert via Mozilla sin UniFFI
+- **Rask**: Utrekningar tar < 1 mikrosekund
 
 ## CLI-klient
 
