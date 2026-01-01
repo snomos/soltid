@@ -93,8 +93,7 @@ enum Commands {
         verbose: bool,
     },
 
-    #[cfg(target_os = "macos")]
-    /// Get current GPS location and calculate solar time (macOS only)
+    /// Get current GPS location and calculate solar time
     Gps {
         /// UTC time (ISO 8601 format). If not provided, uses current time
         #[arg(short, long)]
@@ -199,15 +198,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             print_result(&center, utc_time, verbose)?;
         }
 
-        #[cfg(target_os = "macos")]
         Commands::Gps { utc: _, verbose: _ } => {
-            eprintln!("GPS support on macOS requires additional setup.");
-            eprintln!("To use GPS, you need to:");
-            eprintln!("1. Add core-location dependency to Cargo.toml");
-            eprintln!("2. Configure location permissions in Info.plist");
-            eprintln!("3. Rebuild the application");
+            eprintln!("GPS support is not yet implemented.");
             eprintln!();
-            eprintln!("For now, please use decimal or dms commands with known coordinates.");
+            eprintln!("To use GPS functionality, you would need to:");
+            eprintln!("1. Add a GPS library for your platform (e.g., gpsd, geoclue)");
+            eprintln!("2. Implement platform-specific location services");
+            eprintln!("3. Rebuild the application with GPS support");
+            eprintln!();
+            eprintln!("For now, please use 'decimal' or 'dms' commands with known coordinates.");
             std::process::exit(1);
         }
     }
