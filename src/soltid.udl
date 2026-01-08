@@ -1,10 +1,10 @@
-namespace lokaltid {
+namespace soltid {
   // Calculate solar time for a coordinate
-  [Throws=LokaltidError]
+  [Throws=SoltidError]
   MobileSolarTime calculate_solar_time_for_location(f64 latitude, f64 longitude, i64 unix_timestamp);
   
   // Calculate solar time for current time
-  [Throws=LokaltidError]
+  [Throws=SoltidError]
   MobileSolarTime calculate_solar_time_now(f64 latitude, f64 longitude);
 };
 
@@ -20,6 +20,6 @@ dictionary MobileSolarTime {
 
 // Error types
 [Error]
-enum LokaltidError {
+enum SoltidError {
   "InvalidCoordinate",
 };

@@ -1,9 +1,9 @@
 use chrono::{DateTime, Utc};
 use clap::{Parser, Subcommand};
-use lokaltid::{calculate_solar_time, BoundingBox, Coordinate, DMS};
+use soltid::{calculate_solar_time, BoundingBox, Coordinate, DMS};
 
 #[derive(Parser)]
-#[command(name = "lokaltid")]
+#[command(name = "soltid")]
 #[command(about = "Calculate solar time based on geographic coordinates", long_about = None)]
 struct Cli {
     #[command(subcommand)]

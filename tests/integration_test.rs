@@ -1,5 +1,5 @@
 use chrono::{Timelike, Utc};
-use lokaltid::{calculate_solar_time, BoundingBox, Coordinate, DMS};
+use soltid::{calculate_solar_time, BoundingBox, Coordinate, DMS};
 
 #[test]
 fn test_bergen_solar_time() {

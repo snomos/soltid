@@ -1,4 +1,4 @@
-use lokaltid::{calculate_solar_time_for_location, calculate_solar_time_now};
+use soltid::{calculate_solar_time_for_location, calculate_solar_time_now};
 
 #[test]
 fn test_mobile_api_basic() {

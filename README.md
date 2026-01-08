@@ -1,4 +1,4 @@
-# Lokaltid
+# Soltid
 
 Eit Rust-bibliotek for å rekna ut soltid (solar time) basert på geografiske koordinatar.
 
@@ -31,13 +31,13 @@ Legg til i `Cargo.toml`:
 
 ```toml
 [dependencies]
-lokaltid = "0.1.0"
+soltid = "0.1.0"
 ```
 
 ## Bruk som bibliotek
 
 ```rust
-use lokaltid::{Coordinate, calculate_solar_time};
+use soltid::{Coordinate, calculate_solar_time};
 use chrono::Utc;
 
 fn main() {
@@ -55,7 +55,7 @@ fn main() {
 ### Eksempel med DMS-format (Degrees, Minutes, Seconds)
 
 ```rust
-use lokaltid::{Coordinate, DMS, calculate_solar_time};
+use soltid::{Coordinate, DMS, calculate_solar_time};
 use chrono::Utc;
 
 fn main() {
@@ -72,7 +72,7 @@ fn main() {
 ### Eksempel med omtrentleg posisjon (bounding box)
 
 ```rust
-use lokaltid::{BoundingBox, calculate_solar_time};
+use soltid::{BoundingBox, calculate_solar_time};
 use chrono::Utc;
 
 fn main() {
@@ -113,20 +113,20 @@ cargo install --path .
 
 ```bash
 # Bergen, Norge
-lokaltid decimal --lat 60.39299 --lon 5.323333
+soltid decimal --lat 60.39299 --lon 5.323333
 
 # Med verbose output
-lokaltid decimal --lat 60.39299 --lon 5.323333 --verbose
+soltid decimal --lat 60.39299 --lon 5.323333 --verbose
 
 # Med spesifikk UTC-tid
-lokaltid decimal --lat 60.39299 --lon 5.323333 --utc "2026-01-01T15:30:00Z"
+soltid decimal --lat 60.39299 --lon 5.323333 --utc "2026-01-01T15:30:00Z"
 ```
 
 #### DMS-format (Degrees, Minutes, Seconds)
 
 ```bash
 # Bergen: 60°23'34.76"N, 5°19'24"E
-lokaltid dms --lat-deg 60 --lat-min 23 --lat-sec 34.76 \
+soltid dms --lat-deg 60 --lat-min 23 --lat-sec 34.76 \
              --lon-deg 5 --lon-min 19 --lon-sec 24.0
 ```
 
@@ -134,7 +134,7 @@ lokaltid dms --lat-deg 60 --lat-min 23 --lat-sec 34.76 \
 
 ```bash
 # Reknar soltid for senterpunktet
-lokaltid bbox --min-lat 59.0 --min-lon 4.0 \
+soltid bbox --min-lat 59.0 --min-lon 4.0 \
               --max-lat 61.0 --max-lon 6.0
 ```
 
@@ -142,10 +142,10 @@ lokaltid bbox --min-lat 59.0 --min-lon 4.0 \
 
 ```bash
 # Bruker GPS til å henta noverande posisjon
-lokaltid gps
+soltid gps
 
 # Med verbose output
-lokaltid gps --verbose
+soltid gps --verbose
 ```
 
 **Merk:** GPS-funksjonaliteten krev at Location Services er aktivert på macOS, og at programmet har løyve til å bruka posisjon.
@@ -211,7 +211,7 @@ Bidrag er velkomne! Opne ein issue eller pull request på GitHub.
 
 ```rust
 // I eit anna Rust-program
-use lokaltid::{Coordinate, calculate_solar_time};
+use soltid::{Coordinate, calculate_solar_time};
 use chrono::Utc;
 
 // Få posisjonen frå ein sensor eller brukarinput

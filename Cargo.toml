@@ -1,18 +1,18 @@
 [package]
-name = "lokaltid"
+name = "soltid"
 version = "0.1.0"
 edition = "2021"
-authors = ["Lokaltid Contributors"]
+authors = ["Soltid Contributors"]
 description = "A library for calculating solar time based on geographic coordinates"
 
 [lib]
-name = "lokaltid"
+name = "soltid"
 path = "src/lib.rs"
 crate-type = ["lib", "cdylib", "staticlib"]
 
 [[bin]]
-name = "lokaltid"
-path = "src/bin/lokaltid.rs"
+name = "soltid"
+path = "src/bin/soltid.rs"
 
 [dependencies]
 chrono = { version = "0.4", features = ["serde"] }

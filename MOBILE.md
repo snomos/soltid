@@ -1,6 +1,6 @@
 # Mobile Integration (iOS & Android)
 
-Lokaltid can be used in mobile apps on iOS and Android via automatically generated bindings.
+Soltid can be used in mobile apps on iOS and Android via automatically generated bindings.
 
 ## Architecture
 
@@ -32,7 +32,7 @@ cargo lipo --release
 
 2. Generate Swift bindings:
 ```bash
-cargo run --bin uniffi-bindgen generate src/lokaltid.udl --language swift --out-dir target/ios
+cargo run --bin uniffi-bindgen generate src/soltid.udl --language swift --out-dir target/ios
 ```
 
 3. In your Xcode project:
@@ -43,7 +43,7 @@ cargo run --bin uniffi-bindgen generate src/lokaltid.udl --language swift --out-
 4. Use in Swift:
 ```swift
 import CoreLocation
-import lokaltid
+import soltid
 
 class SolarTimeManager {
     let locationManager = CLLocationManager()
@@ -101,7 +101,7 @@ cargo ndk -t arm64-v8a -t armeabi-v7a -t x86 -t x86_64 -o ./jniLibs build --rele
 
 2. Generate Kotlin bindings:
 ```bash
-cargo run --bin uniffi-bindgen generate src/lokaltid.udl --language kotlin --out-dir target/android
+cargo run --bin uniffi-bindgen generate src/soltid.udl --language kotlin --out-dir target/android
 ```
 
 3. In your Android Studio project:
@@ -122,7 +122,7 @@ android {
 ```kotlin
 import android.location.Location
 import com.google.android.gms.location.FusedLocationProviderClient
-import lokaltid.*
+import soltid.*
 
 class SolarTimeManager(private val fusedLocationClient: FusedLocationProviderClient) {
     
@@ -136,7 +136,7 @@ class SolarTimeManager(private val fusedLocationClient: FusedLocationProviderCli
                 longitude = location.longitude,
                 unixTimestamp = timestamp
             )
-        } catch (e: LokaltidException.InvalidCoordinate) {
+        } catch (e: SoltidException.InvalidCoordinate) {
             null
         }
     }
@@ -150,7 +150,7 @@ class SolarTimeManager(private val fusedLocationClient: FusedLocationProviderCli
                 latitude = location.latitude,
                 longitude = location.longitude
             )
-        } catch (e: LokaltidException.InvalidCoordinate) {
+        } catch (e: SoltidException.InvalidCoordinate) {
             null
         }
     }
@@ -205,7 +205,7 @@ Result object containing solar time calculation:
 - `offsetFormatted: String` - Formatted offset (+/-HH:MM:SS.SSS)
 - `unixTimestamp: Int64` - Unix timestamp of solar time
 
-#### `LokaltidError`
+#### `SoltidError`
 
 Error types:
 - `InvalidCoordinate` - Coordinates are outside valid range
@@ -238,7 +238,7 @@ The calculations are performed in native Rust code, making them extremely fast:
 ## Troubleshooting
 
 ### iOS: "Library not found"
-Make sure the library search paths in Xcode include the directory with `liblokaltid.a`.
+Make sure the library search paths in Xcode include the directory with `libsoltid.a`.
 
 ### Android: "UnsatisfiedLinkError"
 Ensure the `.so` files are correctly placed in `jniLibs/` with the correct architecture subdirectories.

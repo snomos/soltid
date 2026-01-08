@@ -1,4 +1,4 @@
-//! Lokaltid - A library for calculating solar time based on geographic coordinates
+//! Soltid - A library for calculating solar time based on geographic coordinates
 //!
 //! This library calculates "solar time" - a time system where 12:00 noon always occurs
 //! when the sun is due south (at the local meridian). This is different from standard
@@ -7,7 +7,7 @@
 //! # Examples
 //!
 //! ```
-//! use lokaltid::{Coordinate, calculate_solar_time};
+//! use soltid::{Coordinate, calculate_solar_time};
 //! use chrono::Utc;
 //!
 //! let bergen = Coordinate::new(60.39299, 5.323333);
@@ -308,7 +308,7 @@ pub struct MobileSolarTime {
 
 /// Error type for mobile interface
 #[derive(Debug, thiserror::Error)]
-pub enum LokaltidError {
+pub enum SoltidError {
     #[error("Invalid coordinate: latitude must be -90 to +90, longitude must be -180 to +180")]
     InvalidCoordinate,
 }
@@ -353,15 +353,15 @@ pub fn calculate_solar_time_for_location(
     latitude: f64,
     longitude: f64,
     unix_timestamp: i64,
-) -> Result<MobileSolarTime, LokaltidError> {
+) -> Result<MobileSolarTime, SoltidError> {
     // Validate coordinates
     if !(-90.0..=90.0).contains(&latitude) || !(-180.0..=180.0).contains(&longitude) {
-        return Err(LokaltidError::InvalidCoordinate);
+        return Err(SoltidError::InvalidCoordinate);
     }
 
     let coord = Coordinate::new(latitude, longitude);
     let utc_time = DateTime::from_timestamp(unix_timestamp, 0)
-        .ok_or(LokaltidError::InvalidCoordinate)?;
+        .ok_or(SoltidError::InvalidCoordinate)?;
 
     let solar_time = calculate_solar_time(&coord, utc_time);
 
@@ -385,12 +385,12 @@ pub fn calculate_solar_time_for_location(
 pub fn calculate_solar_time_now(
     latitude: f64,
     longitude: f64,
-) -> Result<MobileSolarTime, LokaltidError> {
+) -> Result<MobileSolarTime, SoltidError> {
     calculate_solar_time_for_location(latitude, longitude, Utc::now().timestamp())
 }
 
 // Generate the UniFFI scaffolding code
-uniffi::include_scaffolding!("lokaltid");
+uniffi::include_scaffolding!("soltid");
 
 #[cfg(test)]
 mod tests {
